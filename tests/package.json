@@ -1,0 +1,16 @@
+{
+  "name": "jmail-php-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 api.test.mjs",
+    "test:ui": "node ui.test.mjs",
+    "test:i18n": "node --test i18n.test.mjs"
+  },
+  "devDependencies": {
+    "htmlparser2": "^12.0.0",
+    "nodemailer": "^10.6.1",
+    "playwright": "^1.65.1",
+    "qrcode": "^1.5.4"
+  }
+}

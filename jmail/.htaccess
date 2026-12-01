@@ -1,0 +1,42 @@
+# jmail
+Options -Indexes
+DirectoryIndex index.php
+
+# pliki, których nie wolno serwować
+<FilesMatch "(^\.|\.(sqlite|sqlite-wal|sqlite-shm|db|log|md|lock|json|dist)$|^composer\.|^config\.php$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+<Files "manifest.webmanifest">
+  <IfModule mod_authz_core.c>
+    Require all granted
+  </IfModule>
+</Files>
+
+<IfModule mod_headers.c>
+  # nagłówki dla plików statycznych (strony PHP ustawiają własne)
+  <FilesMatch "\.(js|css|svg|png|webmanifest|txt|html)$">
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "no-referrer"
+    Header set Cross-Origin-Resource-Policy "same-origin"
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType image/svg+xml .svg
+</IfModule>
+
+# przekierowanie na HTTPS
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>

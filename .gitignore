@@ -1,0 +1,8 @@
+node_modules/
+tests/screenshots/
+# lokalne dane i sekrety instalacji (nigdy do repozytorium)
+jmail/data/*.sqlite*
+jmail/data/*.db
+jmail/app/key.php
+*.log
+.DS_Store

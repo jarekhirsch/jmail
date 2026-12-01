@@ -1,0 +1,1 @@
+JMAIL-PROBE: jesli widzisz ten tekst w przegladarce, katalog data jest publiczny - przenies go poza public_html

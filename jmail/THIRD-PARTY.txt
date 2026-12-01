@@ -1,0 +1,10 @@
+jmail uses the following third-party libraries, bundled in app/vendor/.
+Each keeps its own license (see the LICENSE files inside its folder):
+
+- PHPMailer (phpmailer/phpmailer): GNU LGPL 2.1
+- HTML Purifier (ezyang/htmlpurifier): GNU LGPL 2.1
+- chillerlan/php-qrcode: MIT / Apache-2.0 (see its LICENSE files)
+- chillerlan/php-settings-container: MIT
+
+The MIT license of jmail itself (see LICENSE) covers only the jmail code written
+by Jarek Hirsch (hirsch.lt), not these libraries.

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f8fc">
+  <meta name="referrer" content="no-referrer">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="jmail">
+  <title>jmail</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="i18n-data.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="boot" class="boot"><img src="icons/icon.svg" alt="" width="72" height="72"></div>
+
+  <!-- Brak instalacji (np. skasowane dane) -->
+  <section id="setupView" class="login hidden">
+    <div class="login-card setup-card">
+      <img src="icons/icon.svg" alt="" width="56" height="56">
+      <h1>jmail nie jest zainstalowany</h1>
+      <p class="muted">Wgraj przez FTP plik <code>install.php</code> z paczki (do tego samego katalogu co index.php), a potem otwórz go w przeglądarce.</p>
+      <p><a class="btn primary" href="install.php">Przejdź do instalatora</a></p>
+    </div>
+  </section>
+
+  <!-- Logowanie -->
+  <section id="loginView" class="login hidden">
+    <form id="loginForm" class="login-card" autocomplete="on">
+      <img src="icons/icon.svg" alt="" width="56" height="56">
+      <h1>Zaloguj się</h1>
+      <p class="muted">Użyj adresu e-mail i hasła swojej skrzynki</p>
+      <label class="field"><span>Adres e-mail</span><input name="email" type="email" autocomplete="username" required maxlength="254" placeholder="ja@twojadomena.pl"></label>
+      <label class="field"><span>Hasło</span><input name="password" type="password" autocomplete="current-password" required maxlength="1000"></label>
+      <label class="field hidden" id="totpField"><span>Kod 2FA</span><input name="totp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7"></label>
+      <div id="tsBox" class="ts-box"></div>
+      <p id="loginError" class="error" role="alert"></p>
+      <button class="btn primary" type="submit">Dalej</button>
+    </form>
+  </section>
+
+  <!-- Aplikacja -->
+  <div id="appView" class="app hidden">
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" title="Menu główne" aria-label="Menu główne" data-icon="menu"></button>
+      <a class="brand" href="#/"><img src="icons/icon.svg" alt="" width="32" height="32"><span>jmail</span></a>
+      <form class="search" id="searchForm" role="search">
+        <button class="icon-btn" type="submit" aria-label="Szukaj" data-icon="search"></button>
+        <input id="searchInput" type="search" placeholder="Przeszukaj pocztę" maxlength="200" autocomplete="off">
+        <button class="icon-btn hidden" type="button" id="searchClear" aria-label="Wyczyść" data-icon="close"></button>
+      </form>
+      <div class="top-actions">
+        <button class="icon-btn" id="settingsBtn" title="Ustawienia skrzynki" aria-label="Ustawienia" data-icon="settings"></button>
+        <button class="avatar" id="userBtn" title="Konto i skrzynki" aria-label="Konto i skrzynki" aria-haspopup="menu"></button>
+      </div>
+    </header>
+
+    <nav class="sidebar" id="sidebar">
+      <button class="compose-btn" id="composeBtn"><span data-icon="edit"></span>Utwórz</button>
+      <div id="folderList" class="folders"></div>
+      <div id="quotaBox" class="quota" hidden></div>
+    </nav>
+    <div class="scrim" id="scrim"></div>
+
+    <main class="main">
+      <div class="panel" id="panel"></div>
+    </main>
+  </div>
+
+  <div id="composeDock" class="compose-dock"></div>
+  <div id="modalRoot"></div>
+  <div id="menuRoot"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
